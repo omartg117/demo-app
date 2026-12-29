@@ -4,7 +4,14 @@ pipeline {
         IMAGE = 'kingwzx/backend'
     }
     stages {
-        stage('Build and analyze') {
+        stage('Build and SonarQube') {
+            agent {
+                docker {
+                    image 'maven:3.9-eclipse-temurin-17'
+                    args '--network cicd-net -v maven_repo:/root/.m2'
+                    reuseNode true
+                }
+            }
             steps {
                 sh 'mvn -B clean verify'
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
