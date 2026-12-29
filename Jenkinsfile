@@ -4,11 +4,7 @@ pipeline {
         IMAGE = 'kingwzx/backend'
     }
     stages {
-       stage('Trigger deploy') {
-    steps {
-        build job: 'infra-deploy', wait: false
-    }
-}
+        stage('Build and analyze') {
             steps {
                 sh 'mvn -B clean verify'
                 withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
@@ -24,6 +20,11 @@ pipeline {
                     sh 'docker push $IMAGE:$BUILD_NUMBER'
                     sh 'docker push $IMAGE:latest'
                 }
+            }
+        }
+        stage('Trigger deploy') {
+            steps {
+                build job: 'infra-deploy', wait: false
             }
         }
     }
