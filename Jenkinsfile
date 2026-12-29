@@ -1,7 +1,7 @@
 pipeline {
     agent {
         docker {
-            image 'maven:3.9-eclipse-temurin-17'
+ IMAGE = 'kingwzx/backend'
             args '--network cicd-net -v maven_repo:/root/.m2'
         }
     }
